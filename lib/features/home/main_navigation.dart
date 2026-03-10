@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../home/home_dashboard.dart';
+import '../workout/workout_list_screen.dart';
 
 class MainNavigation extends StatefulWidget {
   const MainNavigation({super.key});
@@ -13,7 +14,7 @@ class _MainNavigationState extends State<MainNavigation> {
 
   final List<Widget> _pages = [
     const HomeDashboard(),
-    const Center(child: Text('Workouts')), // Placeholder
+    const WorkoutListScreen(),
     const Center(child: Text('Nutrition')), // Placeholder
     const Center(child: Text('Progress')), // Placeholder
     const Center(child: Text('Profile')), // Placeholder
