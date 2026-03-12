@@ -15,7 +15,7 @@ class _MainNavigationState extends State<MainNavigation> {
   final List<Widget> _pages = [
     const HomeDashboard(),
     const WorkoutListScreen(),
-    const Center(child: Text('Nutrition')), // Placeholder
+    const NutritionScreen(),
     const Center(child: Text('Progress')), // Placeholder
     const Center(child: Text('Profile')), // Placeholder
   ];
