@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../home/home_dashboard.dart';
 import '../workout/workout_list_screen.dart';
+import '../nutrition/nutrition_screen.dart';
+import '../progress/progress_screen.dart';
 
 class MainNavigation extends StatefulWidget {
   const MainNavigation({super.key});
@@ -16,7 +18,7 @@ class _MainNavigationState extends State<MainNavigation> {
     const HomeDashboard(),
     const WorkoutListScreen(),
     const NutritionScreen(),
-    const Center(child: Text('Progress')), // Placeholder
+    const ProgressScreen(),
     const Center(child: Text('Profile')), // Placeholder
   ];
 
