@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../providers/auth_provider.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import '../steps/step_counter_screen.dart';
+import '../sleep/sleep_tracker_screen.dart';
 
 class HomeDashboard extends ConsumerWidget {
   const HomeDashboard({super.key});
@@ -62,7 +63,15 @@ class HomeDashboard extends ConsumerWidget {
                 child: _buildRing("Steps", 0.6, Colors.blue, "6k/10k"),
               ),
               _buildRing("Calories", 0.8, Colors.orange, "1800/2k"),
-              _buildRing("Sleep", 0.4, Colors.purple, "5h/8h"),
+              InkWell(
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const SleepTrackerScreen()),
+                  );
+                },
+                borderRadius: BorderRadius.circular(50),
+                child: _buildRing("Sleep", 0.4, Colors.purple, "5h/8h"),
+              ),
             ],
           )
         ],
