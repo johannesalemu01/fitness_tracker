@@ -3,6 +3,7 @@ import '../home/home_dashboard.dart';
 import '../workout/workout_list_screen.dart';
 import '../nutrition/nutrition_screen.dart';
 import '../progress/progress_screen.dart';
+import '../profile/profile_screen.dart';
 
 class MainNavigation extends StatefulWidget {
   const MainNavigation({super.key});
@@ -19,7 +20,7 @@ class _MainNavigationState extends State<MainNavigation> {
     const WorkoutListScreen(),
     const NutritionScreen(),
     const ProgressScreen(),
-    const Center(child: Text('Profile')), // Placeholder
+    const ProfileScreen(),
   ];
 
   @override
