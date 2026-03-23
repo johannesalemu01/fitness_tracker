@@ -13,154 +13,195 @@ class HomeDashboard extends ConsumerWidget {
     final userState = ref.watch(authProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Hey, ${userState.value?.name ?? "Athlete"}! 👋'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.local_fire_department, color: Colors.orange),
-            onPressed: () {}, // Streak info
+      body: CustomScrollView(
+        slivers: [
+          _buildSliverAppBar(context, userState.value?.name ?? "Athlete"),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.all(20.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildDailyProgressCard(context),
+                  const SizedBox(height: 32),
+                  _buildSectionHeader("Quick Log"),
+                  const SizedBox(height: 16),
+                  _buildQuickActions(context),
+                  const SizedBox(height: 32),
+                  _buildSectionHeader("Recommended for You"),
+                  const SizedBox(height: 16),
+                  _buildRecommendationCard(
+                    context,
+                    "High Intensity Interval Training",
+                    "45 min • Intermediate",
+                    "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80",
+                  ),
+                ],
+              ),
+            ),
           ),
-        ],
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(16.0),
-        children: [
-          _buildActivityRings(context),
-          const SizedBox(height: 24),
-          _buildQuickActions(context),
-          const SizedBox(height: 24),
-          _buildRecentWorkouts(context),
         ],
       ),
     );
   }
 
-  Widget _buildActivityRings(BuildContext context) {
+  Widget _buildSliverAppBar(BuildContext context, String name) {
+    return SliverAppBar(
+      expandedHeight: 280.0,
+      floating: false,
+      pinned: true,
+      stretch: true,
+      flexibleSpace: FlexibleSpaceBar(
+        stretchModes: const [StretchMode.zoomBackground],
+        titlePadding: const EdgeInsets.only(left: 20, bottom: 16),
+        title: Text(
+          "Hey, $name!",
+          style: const TextStyle(
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+            shadows: [Shadow(blurRadius: 10, color: Colors.black54)],
+          ),
+        ),
+        background: Stack(
+          fit: StackFit.expand,
+          children: [
+            Image.network(
+              "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80",
+              fit: BoxFit.cover,
+            ),
+            Container(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Colors.transparent, Colors.black87],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDailyProgressCard(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.primaryContainer,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            "Today's Activity",
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+        color: Theme.of(context).cardColor,
+        borderRadius: BorderRadius.circular(30),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.2),
+            blurRadius: 20,
+            offset: const Offset(0, 10),
           ),
-          const SizedBox(height: 20),
+        ],
+      ),
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              InkWell(
-                onTap: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const StepCounterScreen()),
-                  );
-                },
-                borderRadius: BorderRadius.circular(50),
-                child: _buildRing("Steps", 0.6, Colors.blue, "6k/10k"),
-              ),
-              _buildRing("Calories", 0.8, Colors.orange, "1800/2k"),
-              InkWell(
-                onTap: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const SleepTrackerScreen()),
-                  );
-                },
-                borderRadius: BorderRadius.circular(50),
-                child: _buildRing("Sleep", 0.4, Colors.purple, "5h/8h"),
-              ),
+              _buildMetric("Steps", "8,432", 0.8, Colors.blue),
+              _buildMetric("Calories", "1,240", 0.6, Colors.orange),
+              _buildMetric("Water", "1.5L", 0.5, Colors.cyan),
             ],
-          )
+          ),
         ],
       ),
     );
   }
 
-  Widget _buildRing(String label, double percent, Color color, String text) {
+  Widget _buildMetric(String label, String value, double progress, Color color) {
     return Column(
       children: [
         CircularPercentIndicator(
           radius: 35.0,
-          lineWidth: 8.0,
-          percent: percent,
-          center: Icon(Icons.flash_on, color: color),
+          lineWidth: 6.0,
+          percent: progress,
+          center: Icon(Icons.flash_on, size: 20, color: color),
           progressColor: color,
-          backgroundColor: color.withOpacity(0.2),
+          backgroundColor: color.withOpacity(0.1),
           circularStrokeCap: CircularStrokeCap.round,
+          animation: true,
         ),
-        const SizedBox(height: 8),
-        Text(label, style: const TextStyle(fontWeight: FontWeight.bold)),
-        Text(text, style: const TextStyle(fontSize: 12, color: Colors.grey)),
+        const SizedBox(height: 12),
+        Text(value, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+        Text(label, style: const TextStyle(fontSize: 12, color: Colors.grey)),
       ],
+    );
+  }
+
+  Widget _buildSectionHeader(String title) {
+    return Text(
+      title,
+      style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
     );
   }
 
   Widget _buildQuickActions(BuildContext context) {
     return Row(
       children: [
-        Expanded(
-          child: _buildActionCard(
-            context,
-            "Log Workout",
-            Icons.fitness_center,
-            Colors.teal,
-          ),
-        ),
+        Expanded(child: _buildLogTile(context, "Workout", Icons.add_rounded, const Color(0xFF6366F1))),
         const SizedBox(width: 16),
-        Expanded(
-          child: _buildActionCard(
-            context,
-            "Log Meal",
-            Icons.restaurant,
-            Colors.orangeAccent,
-          ),
-        ),
+        Expanded(child: _buildLogTile(context, "Meal", Icons.restaurant_rounded, const Color(0xFFF59E0B))),
       ],
     );
   }
 
-  Widget _buildActionCard(BuildContext context, String title, IconData icon, Color color) {
+  Widget _buildLogTile(BuildContext context, String label, IconData icon, Color color) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      height: 80,
       decoration: BoxDecoration(
         color: color.withOpacity(0.1),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: color.withOpacity(0.5)),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: color.withOpacity(0.3)),
       ),
-      child: Column(
-        children: [
-          Icon(icon, color: color, size: 32),
-          const SizedBox(height: 8),
-          Text(title, style: TextStyle(color: color, fontWeight: FontWeight.bold)),
-        ],
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: () {},
+          borderRadius: BorderRadius.circular(20),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, color: color),
+              const SizedBox(width: 8),
+              Text(label, style: TextStyle(color: color, fontWeight: FontWeight.bold)),
+            ],
+          ),
+        ),
       ),
     );
   }
 
-  Widget _buildRecentWorkouts(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  Widget _buildRecommendationCard(BuildContext context, String title, String sub, String img) {
+    return Container(
+      height: 200,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(24),
+        image: DecorationImage(image: NetworkImage(img), fit: BoxFit.cover),
+      ),
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(24),
+          gradient: const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Colors.transparent, Colors.black87],
+          ),
+        ),
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              "Recent Workouts",
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-            ),
-            TextButton(onPressed: () {}, child: const Text("See All")),
+            Text(title, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+            Text(sub, style: const TextStyle(color: Colors.white70, fontSize: 14)),
           ],
         ),
-        const Center(
-          child: Padding(
-            padding: EdgeInsets.all(20.0),
-            child: Text("No recent workouts. Let's get moving!"),
-          ),
-        )
-      ],
+      ),
     );
   }
 }
