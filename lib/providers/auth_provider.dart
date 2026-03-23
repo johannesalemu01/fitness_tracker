@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:uuid/uuid.dart';
 import '../models/user_model.dart';
 
-final authProvider = StateNotifierProvider<AuthNotifier, AsyncValue<UserModel?>>((ref) {
-  return AuthNotifier();
-});
+final authProvider =
+    StateNotifierProvider<AuthNotifier, AsyncValue<UserModel?>>((ref) {
+      return AuthNotifier();
+    });
 
 class AuthNotifier extends StateNotifier<AsyncValue<UserModel?>> {
   AuthNotifier() : super(const AsyncValue.loading()) {
@@ -26,7 +26,13 @@ class AuthNotifier extends StateNotifier<AsyncValue<UserModel?>> {
     }
   }
 
-  Future<void> login(String name, int age, double weight, double height, String gender) async {
+  Future<void> login(
+    String name,
+    int age,
+    double weight,
+    double height,
+    String gender,
+  ) async {
     state = const AsyncValue.loading();
     try {
       final box = await Hive.openBox<UserModel>('userBox');
@@ -57,7 +63,11 @@ class AuthNotifier extends StateNotifier<AsyncValue<UserModel?>> {
     }
   }
 
-  Future<void> updateGoals(int stepGoal, int calorieGoal, double waterGoal) async {
+  Future<void> updateGoals(
+    int stepGoal,
+    int calorieGoal,
+    double waterGoal,
+  ) async {
     final currentUser = state.value;
     if (currentUser == null) return;
 

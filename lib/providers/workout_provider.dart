@@ -1,11 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import '../models/workout_model.dart';
 
-final workoutProvider = StateNotifierProvider<WorkoutNotifier, AsyncValue<List<WorkoutModel>>>((ref) {
-  return WorkoutNotifier();
-});
+final workoutProvider =
+    StateNotifierProvider<WorkoutNotifier, AsyncValue<List<WorkoutModel>>>((
+      ref,
+    ) {
+      return WorkoutNotifier();
+    });
 
 class WorkoutNotifier extends StateNotifier<AsyncValue<List<WorkoutModel>>> {
   WorkoutNotifier() : super(const AsyncValue.loading()) {
@@ -36,7 +39,9 @@ class WorkoutNotifier extends StateNotifier<AsyncValue<List<WorkoutModel>>> {
     try {
       await workout.delete();
       final currentList = state.value ?? [];
-      state = AsyncValue.data(currentList.where((w) => w.id != workout.id).toList());
+      state = AsyncValue.data(
+        currentList.where((w) => w.id != workout.id).toList(),
+      );
     } catch (e) {
       // err
     }

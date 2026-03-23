@@ -1,28 +1,33 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import '../models/nutrition_model.dart';
 import 'package:intl/intl.dart';
 
-final nutritionProvider = StateNotifierProvider<NutritionNotifier, AsyncValue<List<DailyNutritionModel>>>((ref) {
-  return NutritionNotifier();
-});
+final nutritionProvider =
+    StateNotifierProvider<
+      NutritionNotifier,
+      AsyncValue<List<DailyNutritionModel>>
+    >((ref) {
+      return NutritionNotifier();
+    });
 
 // Provides nutrition data for today specifically
 final todayNutritionProvider = Provider<DailyNutritionModel?>((ref) {
   final nutritionList = ref.watch(nutritionProvider).value ?? [];
   final todayStr = DateFormat('yyyy-MM-dd').format(DateTime.now());
-  
+
   try {
     return nutritionList.firstWhere(
-      (n) => DateFormat('yyyy-MM-dd').format(n.date) == todayStr
+      (n) => DateFormat('yyyy-MM-dd').format(n.date) == todayStr,
     );
   } catch (e) {
     return null; // Return null if nothing exists for today yet
   }
 });
 
-class NutritionNotifier extends StateNotifier<AsyncValue<List<DailyNutritionModel>>> {
+class NutritionNotifier
+    extends StateNotifier<AsyncValue<List<DailyNutritionModel>>> {
   NutritionNotifier() : super(const AsyncValue.loading()) {
     _loadNutrition();
   }
@@ -39,9 +44,9 @@ class NutritionNotifier extends StateNotifier<AsyncValue<List<DailyNutritionMode
   Future<DailyNutritionModel> _getOrCreateTodayModel() async {
     final box = await Hive.openBox<DailyNutritionModel>('nutritionBox');
     final todayStr = DateFormat('yyyy-MM-dd').format(DateTime.now());
-    
+
     final existing = box.values.cast<DailyNutritionModel>().where(
-      (n) => DateFormat('yyyy-MM-dd').format(n.date) == todayStr
+      (n) => DateFormat('yyyy-MM-dd').format(n.date) == todayStr,
     );
 
     if (existing.isNotEmpty) {
@@ -55,7 +60,7 @@ class NutritionNotifier extends StateNotifier<AsyncValue<List<DailyNutritionMode
       waterIntake: 0,
     );
     await box.add(newModel);
-    
+
     // Refresh state
     state = AsyncValue.data(box.values.toList().cast<DailyNutritionModel>());
     return newModel;
@@ -67,7 +72,7 @@ class NutritionNotifier extends StateNotifier<AsyncValue<List<DailyNutritionMode
       // Need a new list to trigger Hive update properly if nested
       todayModel.foods = [...todayModel.foods, food];
       await todayModel.save();
-      
+
       final box = await Hive.openBox<DailyNutritionModel>('nutritionBox');
       state = AsyncValue.data(box.values.toList().cast<DailyNutritionModel>());
     } catch (e) {
@@ -80,7 +85,7 @@ class NutritionNotifier extends StateNotifier<AsyncValue<List<DailyNutritionMode
       final todayModel = await _getOrCreateTodayModel();
       todayModel.waterIntake += amount;
       await todayModel.save();
-      
+
       final box = await Hive.openBox<DailyNutritionModel>('nutritionBox');
       state = AsyncValue.data(box.values.toList().cast<DailyNutritionModel>());
     } catch (e) {
