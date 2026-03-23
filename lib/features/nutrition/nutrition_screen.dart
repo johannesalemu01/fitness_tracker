@@ -79,11 +79,11 @@ class NutritionScreen extends ConsumerWidget {
       children: [
         LinearPercentIndicator(
           width: 80,
-          lineHeight: 6.0,
+          lineHeight: 8.0,
           percent: percent,
           progressColor: Colors.white,
           backgroundColor: Colors.white24,
-          barRadius: const Radius.circular(3),
+          barRadius: const Radius.circular(4),
           padding: EdgeInsets.zero,
         ),
         const SizedBox(height: 8),
@@ -116,41 +116,9 @@ class NutritionScreen extends ConsumerWidget {
                 Text(sub, style: const TextStyle(color: Colors.grey, fontSize: 14)),
               ],
             ),
-            lineHeight: 8.0,
-            percent: current / goal,
-            progressColor: color,
-            barRadius: const Radius.circular(10),
           ),
-          const SizedBox(height: 10),
-          Text("${current.toInt()} / ${goal.toInt()}g", style: const TextStyle(fontSize: 12)),
+          IconButton(onPressed: () {}, icon: const Icon(Icons.chevron_right)),
         ],
-      ),
-    );
-  }
-
-  Widget _buildMealsList(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Text("Today's Meals", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 16),
-        _buildMealCard("Breakfast", "450 kcal", Icons.breakfast_dining),
-        _buildMealCard("Lunch", "600 kcal", Icons.lunch_dining),
-        _buildMealCard("Dinner", "Adding...", Icons.dinner_dining),
-        _buildMealCard("Snacks", "190 kcal", Icons.fastfood),
-      ],
-    );
-  }
-
-  Widget _buildMealCard(String title, String subtitle, IconData icon) {
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      child: ListTile(
-        leading: Icon(icon, color: Colors.orange),
-        title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
-        subtitle: Text(subtitle),
-        trailing: const Icon(Icons.add_circle_outline),
-        onTap: () {},
       ),
     );
   }

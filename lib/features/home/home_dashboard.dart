@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../providers/auth_provider.dart';
 import 'package:percent_indicator/percent_indicator.dart';
-import '../steps/step_counter_screen.dart';
-import '../sleep/sleep_tracker_screen.dart';
 
 class HomeDashboard extends ConsumerWidget {
   const HomeDashboard({super.key});

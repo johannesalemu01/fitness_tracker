@@ -4,17 +4,33 @@ import 'workout_plan_builder.dart';
 class WorkoutListScreen extends StatelessWidget {
   const WorkoutListScreen({super.key});
 
-  final List<Map<String, dynamic>> mockWorkouts = const [
-    {"title": "Full Body Power", "duration": "45 min", "exercises": 6},
-    {"title": "Upper Body Pump", "duration": "60 min", "exercises": 8},
-    {"title": "Leg Day CRUSH", "duration": "50 min", "exercises": 5},
-    {"title": "Core Blast", "duration": "20 min", "exercises": 4},
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final workouts = [
+      {
+        "title": "Full Body Strength",
+        "category": "Strength",
+        "exercises": 8,
+        "duration": "45 min",
+        "image": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "title": "Morning Yoga",
+        "category": "Flexibility",
+        "exercises": 12,
+        "duration": "30 min",
+        "image": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "title": "Core Crusher",
+        "category": "Abs",
+        "exercises": 6,
+        "duration": "15 min",
+        "image": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80"
+      },
+    ];
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Workouts')),
       appBar: AppBar(title: const Text('My Workouts')),
       body: ListView.builder(
         padding: const EdgeInsets.all(20),
