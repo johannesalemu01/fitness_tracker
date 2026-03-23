@@ -96,7 +96,7 @@ class ProgressScreen extends StatelessWidget {
                 showTitles: true,
                 getTitlesWidget: (value, meta) {
                   const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
-                  return Text(days[value.toInt()], style: const TextStyle(color: Colors.grey, fontSize: 12));
+                  return Text(days[value.toInt() % 7], style: const TextStyle(color: Colors.grey, fontSize: 12));
                 },
               ),
             ),
@@ -143,13 +143,36 @@ class ProgressScreen extends StatelessWidget {
     ];
 
     return Column(
-  Widget _buildPRCard(String exercise, String weight) {
-    return Card(
+      children: prs.map((pr) => _buildPRTile(context, pr)).toList(),
+    );
+  }
+
+  Widget _buildPRTile(BuildContext context, Map<String, dynamic> pr) {
+    return Container(
       margin: const EdgeInsets.only(bottom: 12),
-      child: ListTile(
-        leading: const Icon(Icons.workspace_premium, color: Colors.amber),
-        title: Text(exercise, style: const TextStyle(fontWeight: FontWeight.bold)),
-        trailing: Text(weight, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Theme.of(context).cardColor,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        children: [
+          CircleAvatar(
+            backgroundColor: Theme.of(context).primaryColor.withOpacity(0.1),
+            child: Icon(pr['icon'] as IconData, color: Theme.of(context).primaryColor),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(pr['label'] as String, style: const TextStyle(fontWeight: FontWeight.bold)),
+                Text(pr['date'] as String, style: const TextStyle(color: Colors.grey, fontSize: 12)),
+              ],
+            ),
+          ),
+          Text(pr['value'] as String, style: TextStyle(color: Theme.of(context).primaryColor, fontWeight: FontWeight.bold, fontSize: 16)),
+        ],
       ),
     );
   }

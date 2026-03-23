@@ -1,3 +1,7 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../providers/auth_provider.dart';
+
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
 
@@ -179,27 +183,27 @@ class SettingsScreen extends StatelessWidget {
             value: true,
             onChanged: null,
           ),
-          _buildSectionHeader("Units"),
-          ListTile(
-            title: const Text("Weight Unit"),
-            trailing: const Text("kg"),
-            onTap: () {},
+          _buildSectionHeader("Account"),
+          const ListTile(
+            title: Text("Profile Information"),
+            subtitle: Text("Change your name, email, etc."),
+            trailing: Icon(Icons.chevron_right),
           ),
-          ListTile(
-            title: const Text("Distance Unit"),
-            trailing: const Text("km"),
-            onTap: () {},
+          const ListTile(
+            title: Text("Privacy Policy"),
+            subtitle: Text("Read our privacy terms"),
+            trailing: Icon(Icons.chevron_right),
           ),
-          _buildSectionHeader("Goals"),
-          ListTile(
-            title: const Text("Daily Step Goal"),
-            trailing: const Text("10,000"),
-            onTap: () {},
+          _buildSectionHeader("Help"),
+          const ListTile(
+            title: Text("Support Center"),
+            subtitle: Text("Get help with the app"),
+            trailing: Icon(Icons.chevron_right),
           ),
-          ListTile(
-            title: const Text("Daily Water Goal"),
-            trailing: const Text("2500 ml"),
-            onTap: () {},
+          const ListTile(
+            title: Text("About"),
+            subtitle: Text("Version 1.0.0"),
+            trailing: Icon(Icons.chevron_right),
           ),
         ],
       ),
@@ -211,7 +215,11 @@ class SettingsScreen extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
       child: Text(
         title,
-        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.blue),
+        style: const TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.bold,
+          color: Colors.blue,
+        ),
       ),
     );
   }
