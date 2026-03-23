@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'workout_plan_builder.dart';
 
 class WorkoutListScreen extends StatelessWidget {
   const WorkoutListScreen({super.key});
@@ -44,9 +45,14 @@ class WorkoutListScreen extends StatelessWidget {
           );
         },
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {},
-        child: const Icon(Icons.add),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () {
+          Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const WorkoutPlanBuilder()),
+          );
+        },
+        label: const Text('Build Plan'),
+        icon: const Icon(Icons.add),
       ),
     );
   }
