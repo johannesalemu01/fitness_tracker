@@ -1,7 +1,3 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../providers/auth_provider.dart';
-
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
 
@@ -10,53 +6,78 @@ class ProfileScreen extends ConsumerWidget {
     final user = ref.watch(authProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Profile'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.settings),
-            onPressed: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const SettingsScreen()),
-              );
-            },
-          ),
-        ],
-      ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            const CircleAvatar(
-              radius: 50,
-              backgroundImage: NetworkImage('https://i.pravatar.cc/150?u=fitness'),
+            _buildProfileHero(context, user.value?.name ?? "Athlete"),
+            Padding(
+              padding: const EdgeInsets.all(20.0),
+              child: Column(
+                children: [
+                  _buildStatsRow(context),
+                  const SizedBox(height: 32),
+                  _buildAchievements(context),
+                  const SizedBox(height: 32),
+                  _buildMenu(context, ref),
+                ],
+              ),
             ),
-            const SizedBox(height: 16),
-            Text(
-              user.value?.name ?? "User",
-              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-            ),
-            const Text("Fitness Enthusiast", style: TextStyle(color: Colors.grey)),
-            const SizedBox(height: 32),
-            _buildStatsRow(),
-            const SizedBox(height: 32),
-            _buildAchievements(context),
-            const SizedBox(height: 32),
-            _buildMenu(context, ref),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildStatsRow() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceAround,
-      children: [
-        _buildStatItem("Workouts", "24"),
-        _buildStatItem("Streak", "12 days"),
-        _buildStatItem("Points", "1,250"),
-      ],
+  Widget _buildProfileHero(BuildContext context, String name) {
+    return Container(
+      height: 350,
+      width: double.infinity,
+      decoration: const BoxDecoration(
+        image: DecorationImage(
+          image: NetworkImage("https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80"),
+          fit: BoxFit.cover,
+        ),
+      ),
+      child: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Colors.transparent, Theme.of(context).scaffoldBackgroundColor],
+          ),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            const CircleAvatar(
+              radius: 50,
+              backgroundImage: NetworkImage('https://i.pravatar.cc/150?u=fitness'),
+            ),
+            const SizedBox(height: 16),
+            Text(name, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
+            const Text("Premium Member", style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 20),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildStatsRow(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: Theme.of(context).cardColor,
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          _buildStatItem("Workouts", "124"),
+          _buildStatItem("Streak", "14"),
+          _buildStatItem("Awards", "12"),
+        ],
+      ),
     );
   }
 
@@ -64,7 +85,7 @@ class ProfileScreen extends ConsumerWidget {
     return Column(
       children: [
         Text(value, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-        Text(label, style: const TextStyle(color: Colors.grey)),
+        Text(label, style: const TextStyle(color: Colors.grey, fontSize: 12)),
       ],
     );
   }
@@ -74,16 +95,15 @@ class ProfileScreen extends ConsumerWidget {
       {"icon": Icons.speed, "label": "Early Bird", "color": Colors.orange},
       {"icon": Icons.fireplace, "label": "7 Day Streak", "color": Colors.red},
       {"icon": Icons.fitness_center, "label": "Heavy Lifter", "color": Colors.blue},
-      {"icon": Icons.water_drop, "label": "Hydrated", "color": Colors.cyan},
     ];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text("Achievements", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+        const Text("My Achievements", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
         const SizedBox(height: 16),
         SizedBox(
-          height: 100,
+          height: 110,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             itemCount: achievements.length,
@@ -91,11 +111,11 @@ class ProfileScreen extends ConsumerWidget {
               final item = achievements[index];
               return Container(
                 width: 100,
-                margin: const EdgeInsets.only(right: 12),
+                margin: const EdgeInsets.only(right: 16),
                 decoration: BoxDecoration(
                   color: (item['color'] as Color).withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(15),
-                  border: Border.all(color: (item['color'] as Color).withOpacity(0.3)),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: (item['color'] as Color).withOpacity(0.2)),
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -116,24 +136,30 @@ class ProfileScreen extends ConsumerWidget {
   Widget _buildMenu(BuildContext context, WidgetRef ref) {
     return Column(
       children: [
-        _buildMenuItem(Icons.person_outline, "Edit Profile", () {}),
-        _buildMenuItem(Icons.notifications_none, "Notifications", () {}),
-        _buildMenuItem(Icons.privacy_tip_outlined, "Privacy", () {}),
-        _buildMenuItem(Icons.help_outline, "Help & Support", () {}),
+        _buildMenuItem(context, Icons.person_outline, "Account Settings", () {}),
+        _buildMenuItem(context, Icons.notifications_none, "Notifications", () {}),
+        _buildMenuItem(context, Icons.star_outline, "Premium Subscription", () {}),
         const SizedBox(height: 16),
-        _buildMenuItem(Icons.logout, "Logout", () {
+        _buildMenuItem(context, Icons.logout, "Logout", () {
           ref.read(authProvider.notifier).logout();
         }, color: Colors.red),
       ],
     );
   }
 
-  Widget _buildMenuItem(IconData icon, String title, VoidCallback onTap, {Color? color}) {
-    return ListTile(
-      leading: Icon(icon, color: color),
-      title: Text(title, style: TextStyle(color: color, fontWeight: FontWeight.w500)),
-      trailing: const Icon(Icons.chevron_right, size: 20),
-      onTap: onTap,
+  Widget _buildMenuItem(BuildContext context, IconData icon, String title, VoidCallback onTap, {Color? color}) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      decoration: BoxDecoration(
+        color: Theme.of(context).cardColor.withOpacity(0.5),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: ListTile(
+        leading: Icon(icon, color: color ?? Colors.white70),
+        title: Text(title, style: TextStyle(color: color, fontWeight: FontWeight.w500)),
+        trailing: const Icon(Icons.chevron_right, size: 20),
+        onTap: onTap,
+      ),
     );
   }
 }
