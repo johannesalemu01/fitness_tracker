@@ -77,7 +77,7 @@ class AuthNotifier extends StateNotifier<AsyncValue<UserModel?>> {
       currentUser.dailyWaterGoal = waterGoal;
       await currentUser.save();
       state = AsyncValue.data(currentUser);
-    } catch (e, st) {
+    } catch (e) {
       // Handle error implicitly
     }
   }
